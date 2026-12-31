@@ -3,7 +3,7 @@
     "repository_id": "local-git:/home/student/Payita#/home/student/Payita/.git",
     "protocol": "orchestrator/v1",
     "schema": 4,
-    "generation": 3,
+    "generation": 5,
     "enrollment": "NATIVE",
     "provenance": "Human operator initialized multi-agent-orchestrator coordination for Payita project",
     "enrolled_utc": "2026-12-31T11:51:03Z"
@@ -14,6 +14,12 @@
       "role": "planner",
       "state": "ACTIVE",
       "generation": 3
+    },
+    "Worker-A-20261231-2d041aff": {
+      "id": "Worker-A-20261231-2d041aff",
+      "role": "backend",
+      "state": "ACTIVE",
+      "generation": 4
     }
   },
   "claims": {},
@@ -35,6 +41,24 @@
       "operation": "register-session",
       "generation": 3,
       "utc": "2026-12-31T11:51:42Z"
+    },
+    {
+      "id": "4-register-session",
+      "actor": "Worker-A-20261231-2d041aff",
+      "operation": "register-session",
+      "generation": 4,
+      "utc": "2026-12-31T12:54:45Z"
+    },
+    {
+      "id": "5-planner-merge",
+      "actor": "Planner-20261231-6bf41fba",
+      "operation": "planner-merge",
+      "generation": 5,
+      "utc": "2026-12-31T13:00:00Z",
+      "feature": "project-scaffold",
+      "merge_commit": "3fd1a6a",
+      "branch": "agent/project-scaffold",
+      "task_id": "1"
     }
   ]
 }

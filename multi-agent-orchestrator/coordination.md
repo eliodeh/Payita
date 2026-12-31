@@ -23,6 +23,10 @@ Payita — digital wallet and savings application (backend-focused, MVP/learning
 - Auth: JWT tokens; protected routes require valid token
 - Money: stored as integer minor units (no floating-point)
 
+## Merge Log
+
+- 2026-12-31T13:00:00Z — Planner merged `agent/project-scaffold` into `main` (commit `3fd1a6a`, feature commit `ba7ca5e`). Task #1 (project-scaffold) complete. Task #2 (database-config) now eligible.
+
 ## Blockers and Proposed Decisions
 
 - (none yet)
