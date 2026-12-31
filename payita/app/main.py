@@ -7,6 +7,7 @@ withdrawals, savings goals, and transaction history.
 from fastapi import FastAPI
 
 from app.api.routes.auth import router as auth_router
+from app.api.routes.deposits import router as deposits_router
 from app.api.routes.wallet import router as wallet_router
 
 app = FastAPI(
@@ -17,6 +18,7 @@ app = FastAPI(
 
 app.include_router(auth_router)
 app.include_router(wallet_router)
+app.include_router(deposits_router)
 
 
 @app.get("/health", status_code=200)
