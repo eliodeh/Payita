@@ -3,7 +3,7 @@
     "repository_id": "local-git:/home/student/Payita#/home/student/Payita/.git",
     "protocol": "orchestrator/v1",
     "schema": 4,
-    "generation": 8,
+    "generation": 9,
     "enrollment": "NATIVE",
     "provenance": "Human operator initialized multi-agent-orchestrator coordination for Payita project",
     "enrolled_utc": "2026-12-31T11:51:03Z"
