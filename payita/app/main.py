@@ -6,11 +6,15 @@ withdrawals, savings goals, and transaction history.
 
 from fastapi import FastAPI
 
+from app.api.routes.auth import router as auth_router
+
 app = FastAPI(
     title="Payita API",
     description="Digital wallet and savings application backend",
     version="0.1.0",
 )
+
+app.include_router(auth_router)
 
 
 @app.get("/health", status_code=200)
