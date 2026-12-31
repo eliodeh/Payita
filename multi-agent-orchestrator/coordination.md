@@ -2,10 +2,31 @@
 
 ## Project Context
 
+Payita — digital wallet and savings application (backend-focused, MVP/learning project).
+- Status: Early development / greenfield (no application code yet)
+- Balances: mock (integer minor units) for MVP; real payment provider sandbox integration point for deposits/withdrawals
+- Not a licensed financial institution; no real customer funds
+
 ## Standing Permissions
+
+- Planner owns the publication & integration pipeline (push branches, open PRs, monitor CI, merge, reconcile ledgers)
+- Workers implement assigned features exclusively in isolated Git worktrees under Go orchestrator supervision
+- Planner does NOT implement feature code, touch product files, create worktrees, or write feature commits
+- Human operator retains final merge/deployment authority
 
 ## Owner Decisions
 
+- Tech stack: Python 3.11 + FastAPI + PostgreSQL + SQLAlchemy + Alembic + Pydantic/pydantic-settings + psycopg + Argon2
+- Test runner: pytest
+- Linting/formatting: ruff + black
+- Deployment: Render (backend) + Vercel (frontend)
+- Auth: JWT tokens; protected routes require valid token
+- Money: stored as integer minor units (no floating-point)
+
 ## Blockers and Proposed Decisions
 
+- (none yet)
+
 ## Automated Actions
+
+- (none yet)
