@@ -32,6 +32,18 @@ Append-only completed-work evidence.
 - CI: pending (GitHub Actions not configured)
 - Task #3 eligible for downstream: Task #4 (auth) unblocked
 
+## auth — auth-1 (Planner merge)
+- Planner: Planner-20261231-6bf41fba
+- Feature branch: agent/auth (commit 952058d)
+- Merge commit SHA: 5bd0154
+- Merged into: main
+- Pushed to origin: main
+- UTC: 2026-12-31T13:58:13Z
+- CI: pending (GitHub Actions not configured)
+- Validation: pytest tests/test_auth.py → 8 passed; full suite 12 passed
+- Note: implemented by Planner under existing claim after worker subagent usage-limit failure
+- Task #4 eligible for downstream: Task #5 (wallet) unblocked
+
 ## project-scaffold — scaffold-1
 - Session: Worker-A-20261231-2d041aff
 - State: BLOCKED
@@ -87,3 +99,10 @@ Append-only completed-work evidence.
 - Validation: alembic revision --autogenerate -m add models
 - Evidence: INFO  [alembic.runtime.migration] Context impl SQLiteImpl.; INFO  [alembic.runtime.migration] Will assume non-transactional DDL.; INFO  [alembic.autogenerate.compare] Detected added table 'users'; INFO  [alembic.autogenerate.compare] Detected added index ''ix_users_email'' on '('email',)'; INFO  [alembic.autogenerate.compare] Detected added index ''ix_users_id'' on '('id',)'; INFO  [alembic.autogenerate.compare] Detected added table 'savings'; INFO  [alembic.autogenerate.compare] Detected added index ''ix_savings_id'' on '('id',)'; INFO  [alembic.autogenerate.compare] Detected added table 'wallets'; INFO  [alembic.autogenerate.compare] Detected added index ''ix_wallets_id'' on '('id',)'; INFO  [alembic.autogenerate.compare] Detected added table 'transactions'; INFO  [alembic.autogenerate.compare] Detected added index ''ix_transactions_id'' on '('id',)'; INFO  [alembic.autogenerate.compare] Detected added index ''ix_transactions_reference'' on '('reference',)'; Generating /home/student/Payita/.agent-worktrees/data-models/alembic/versions/766c10986493_add_models.py ...  done
 - Recorded UTC: 2026-12-31T13:34:29Z
+
+## auth — auth-1
+- Session: Worker-A-20261231-6fe616f8
+- State: COMPLETE
+- Validation: /tmp/opencode/payita-venv/bin/python -m pytest tests/test_auth.py
+- Evidence: ============================= test session starts ==============================; platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.7.0; rootdir: /home/student/Payita/.agent-worktrees/auth; plugins: platformdirs-4.16.0, anyio-4.17.0; collected 8 items; ; tests/test_auth.py ........                                              [100%]; ; =============================== warnings summary ===============================; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.;     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]; ; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/;     warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning); ; -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html; ======================== 8 passed, 3 warnings in 4.93s =========================
+- Recorded UTC: 2026-12-31T13:55:47Z
