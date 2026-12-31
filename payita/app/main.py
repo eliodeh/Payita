@@ -8,8 +8,9 @@ from fastapi import FastAPI
 
 from app.api.routes.auth import router as auth_router
 from app.api.routes.deposits import router as deposits_router
-from app.api.routes.wallet import router as wallet_router
 from app.api.routes.transactions import router as transactions_router
+from app.api.routes.wallet import router as wallet_router
+from app.api.routes.withdrawals import router as withdrawals_router
 
 app = FastAPI(
     title="Payita API",
@@ -20,6 +21,7 @@ app = FastAPI(
 app.include_router(auth_router)
 app.include_router(wallet_router)
 app.include_router(deposits_router)
+app.include_router(withdrawals_router)
 app.include_router(transactions_router)
 
 
