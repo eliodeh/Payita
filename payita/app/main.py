@@ -8,6 +8,7 @@ from fastapi import FastAPI
 
 from app.api.routes.auth import router as auth_router
 from app.api.routes.deposits import router as deposits_router
+from app.api.routes.savings import router as savings_router
 from app.api.routes.transactions import router as transactions_router
 from app.api.routes.wallet import router as wallet_router
 from app.api.routes.withdrawals import router as withdrawals_router
@@ -23,6 +24,7 @@ app.include_router(wallet_router)
 app.include_router(deposits_router)
 app.include_router(withdrawals_router)
 app.include_router(transactions_router)
+app.include_router(savings_router)
 
 
 @app.get("/health", status_code=200)
