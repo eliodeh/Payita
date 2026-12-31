@@ -81,6 +81,18 @@ Four workers ran in parallel on disjoint route/service scopes; each branch was b
 - Validation: per-task suites passed in worktrees; combined `pytest tests/ -q` on main → 43 passed
 - Tasks #6–#9 status: Done → unblocks Task #10 (api-docs)
 
+## Orchestrator Merge Standup — Task #10 (api-docs)
+
+- PR: `agent/api-docs` → `main` (merged locally, pushed to origin)
+- Merge commit SHA: `826c093`
+- Feature branch: `agent/api-docs` (commit `44799a3`)
+- Claimed/implemented by: Worker-H-20261231-faa2069c (token `api-docs-1`)
+- Merged by: Planner-20261231-6bf41fba
+- UTC: 2026-12-31T15:22:49Z
+- Validation: `pytest tests/test_api_docs.py` → 8 passed; combined suite on main → 51 passed
+- Added OpenAPI tag groups/metadata and docs contract tests for all 12 business paths.
+- Task #10 status: Done → unblocks Task #11 (deployment-config)
+
 ## Atomic Claims
 
 | Token | Agent/session ID | Feature | Scope | Claimed UTC |
@@ -93,3 +105,4 @@ Four workers ran in parallel on disjoint route/service scopes; each branch was b
 | Worker-E-20261231-ea63cf12 | backend | COMPLETE | 2026-12-31T14:32:43Z | withdrawals | agent/withdrawals @ /home/student/Payita/.agent-worktrees/withdrawals | withdrawals-1 |
 | Worker-F-20261231-d27c34cf | backend | COMPLETE | 2026-12-31T14:35:18Z | savings | agent/savings @ /home/student/Payita/.agent-worktrees/savings | savings-1 |
 | Worker-D-20261231-d0bc89d0 | backend | COMPLETE | 2026-12-31T14:32:43Z | deposits | agent/deposits @ /home/student/Payita/.agent-worktrees/deposits | deposits-1 |
+| Worker-H-20261231-faa2069c | backend | COMPLETE | 2026-12-31T15:20:23Z | api-docs | agent/api-docs @ /home/student/Payita/.agent-worktrees/api-docs | api-docs-1 |

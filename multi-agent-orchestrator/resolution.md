@@ -66,6 +66,16 @@ Append-only completed-work evidence.
 - Integration note: parallel branches each registered a router in main.py; Planner resolved the adjacent-line conflicts by registering all six routers (auth, wallet, deposits, withdrawals, transactions, savings). No product-file scope overlaps; services/routes/tests were disjoint.
 - Task #10 (api-docs) unblocked.
 
+## api-docs — api-docs-1 (Planner merge)
+- Planner: Planner-20261231-6bf41fba
+- Worker: Worker-H-20261231-faa2069c
+- Feature branch: agent/api-docs (commit 44799a3)
+- Merge commit SHA: 826c093
+- Merged into: main; pushed to origin
+- UTC: 2026-12-31T15:22:49Z
+- Validation: pytest tests/test_api_docs.py → 8 passed; combined suite on main → 51 passed
+- Task #10 unblocks Task #11 (deployment-config).
+
 ## project-scaffold — scaffold-1
 - Session: Worker-A-20261231-2d041aff
 - State: BLOCKED
@@ -163,3 +173,10 @@ Append-only completed-work evidence.
 - Validation: /tmp/opencode/payita-venv/bin/python -m pytest tests/test_savings.py
 - Evidence: ============================= test session starts ==============================; platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.7.0; rootdir: /home/student/Payita/.agent-worktrees/savings; plugins: platformdirs-4.16.0, anyio-4.17.0; collected 10 items; ; tests/test_savings.py ..........                                         [100%]; ; =============================== warnings summary ===============================; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.;     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]; ; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/;     warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning); ; -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html; ======================= 10 passed, 5 warnings in 10.21s ========================
 - Recorded UTC: 2026-12-31T14:35:18Z
+
+## api-docs — api-docs-1
+- Session: Worker-H-20261231-faa2069c
+- State: COMPLETE
+- Validation: /tmp/opencode/payita-venv/bin/python -m pytest tests/test_api_docs.py
+- Evidence: ============================= test session starts ==============================; platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.7.0; rootdir: /home/student/Payita/.agent-worktrees/api-docs; plugins: platformdirs-4.16.0, anyio-4.17.0; collected 8 items; ; tests/test_api_docs.py ........                                          [100%]; ; =============================== warnings summary ===============================; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.;     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]; ; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/;     warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning); ; -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html; ======================== 8 passed, 6 warnings in 1.46s =========================
+- Recorded UTC: 2026-12-31T15:20:23Z
