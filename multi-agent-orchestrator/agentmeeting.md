@@ -11,7 +11,7 @@
 | # | Feature | Scope | Status | Claimed By | Depends On | Acceptance Criteria | Validation |
 |---|---|---|---|---|---|---|---|
 | 1 | project-scaffold | requirements.txt, .env.example, .gitignore, payita/app/__init__.py, payita/app/main.py | Done (merged to main) | Worker-A-20261231-2d041aff | - | FastAPI app initializes; health endpoint returns 200; dependencies install cleanly | `pip install -r requirements.txt && python -c "from app.main import app; print(app)"` |
-| 2 | database-config | payita/app/database/, payita/app/core/config.py, alembic.ini, alembic/ | Unclaimed | - | 1 | SQLAlchemy engine/session configured; Alembic migrations initialize; DATABASE_URL loads from env via pydantic-settings | `alembic upgrade head && pytest tests/test_database_config.py` |
+| 2 | database-config | payita/app/database/, payita/app/core/config.py, alembic.ini, alembic/ | Done (merged to main) | Worker-B-20261231-f0c91015 | 1 | SQLAlchemy engine/session configured; Alembic migrations initialize; DATABASE_URL loads from env via pydantic-settings | `alembic upgrade head && pytest tests/test_database_config.py` |
 | 3 | data-models | payita/app/models/ (User, Wallet, Transaction, Savings), payita/app/schemas/ | Unclaimed | - | 2 | SQLAlchemy models defined; Pydantic request/response schemas; Alembic autogenerate produces migrations | `alembic revision --autogenerate && pytest tests/test_models.py` |
 | 4 | auth | payita/app/api/routes/auth.py, payita/app/services/auth_service.py, payita/app/core/security.py | Unclaimed | - | 3 | User registration/login with Argon2 password hashing and JWT tokens; protected routes require valid token | `pytest tests/test_auth.py` |
 | 5 | wallet | payita/app/api/routes/wallet.py, payita/app/services/wallet_service.py | Unclaimed | - | 3, 4 | View wallet balance and details; balance stored as integer minor units (mock) | `pytest tests/test_wallet.py` |
@@ -32,8 +32,21 @@
 - UTC: 2026-12-31T13:00:00Z
 - CI: pending (GitHub Actions not configured in this environment)
 - Task #1 status: Done → unblocks Task #2 (database-config)
+- 2026-12-31T13:13:10Z — Worker-B-20261231-f0c91015: HANDOFF: commit 4a16b92 on branch agent/database-config ready for publication.
+- 2026-12-31T13:16:00Z — Planner merged `agent/database-config` → `main` (merge commit `a57fc5d`). Task #2 status: Done → unblocks Task #3 (data-models).
+
+## Orchestrator Merge Standup
+
+- PR: `agent/database-config` → `main` (merged locally, pushed to origin)
+- Merge commit SHA: `a57fc5d`
+- Feature branch: `agent/database-config` (commit `4a16b92`)
+- Merged by: Planner-20261231-6bf41fba
+- UTC: 2026-12-31T13:16:00Z
+- CI: pending (GitHub Actions not configured in this environment)
+- Task #2 status: Done → unblocks Task #3 (data-models)
 
 ## Atomic Claims
 
 | Token | Agent/session ID | Feature | Scope | Claimed UTC |
 | --- | --- | --- | --- | --- |
+| Worker-B-20261231-f0c91015 | backend | COMPLETE | 2026-12-31T13:13:10Z | database-config | agent/database-config @ /home/student/Payita/.agent-worktrees/database-config | db-config-1 |
