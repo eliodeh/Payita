@@ -44,6 +44,17 @@ Append-only completed-work evidence.
 - Note: implemented by Planner under existing claim after worker subagent usage-limit failure
 - Task #4 eligible for downstream: Task #5 (wallet) unblocked
 
+## wallet — wallet-1 (Planner merge)
+- Planner: Planner-20261231-6bf41fba
+- Feature branch: agent/wallet (commit 93a2ba6)
+- Merge commit SHA: 0762b6d
+- Merged into: main
+- Pushed to origin: main
+- UTC: 2026-12-31T14:17:43Z
+- CI: pending (GitHub Actions not configured)
+- Validation: pytest tests/test_wallet.py → 4 passed; full suite 16 passed
+- Task #5 eligible for downstream: Tasks #6 deposits, #7 withdrawals, #8 savings, #9 transactions unblocked
+
 ## project-scaffold — scaffold-1
 - Session: Worker-A-20261231-2d041aff
 - State: BLOCKED
@@ -106,3 +117,10 @@ Append-only completed-work evidence.
 - Validation: /tmp/opencode/payita-venv/bin/python -m pytest tests/test_auth.py
 - Evidence: ============================= test session starts ==============================; platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.7.0; rootdir: /home/student/Payita/.agent-worktrees/auth; plugins: platformdirs-4.16.0, anyio-4.17.0; collected 8 items; ; tests/test_auth.py ........                                              [100%]; ; =============================== warnings summary ===============================; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.;     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]; ; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/;     warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning); ; -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html; ======================== 8 passed, 3 warnings in 4.93s =========================
 - Recorded UTC: 2026-12-31T13:55:47Z
+
+## wallet — wallet-1
+- Session: Worker-B-20261231-42b33ebf
+- State: COMPLETE
+- Validation: /tmp/opencode/payita-venv/bin/python -m pytest tests/test_wallet.py
+- Evidence: ============================= test session starts ==============================; platform linux -- Python 3.12.3, pytest-8.3.3, pluggy-1.7.0; rootdir: /home/student/Payita/.agent-worktrees/wallet; plugins: platformdirs-4.16.0, anyio-4.17.0; collected 4 items; ; tests/test_wallet.py ....                                                [100%]; ; =============================== warnings summary ===============================; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/starlette/testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.;     _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]; ; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291; ../../../../../tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291;   /tmp/opencode/payita-venv/lib/python3.12/site-packages/pydantic/_internal/_config.py:291: PydanticDeprecatedSince20: Support for class-based `config` is deprecated, use ConfigDict instead. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.9/migration/;     warnings.warn(DEPRECATION_MESSAGE, DeprecationWarning); ; -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html; ======================== 4 passed, 4 warnings in 4.41s =========================
+- Recorded UTC: 2026-12-31T14:12:18Z
