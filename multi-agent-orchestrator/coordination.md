@@ -30,6 +30,7 @@ Payita — digital wallet and savings application (backend-focused, MVP/learning
 - 2026-12-31T13:38:00Z — Planner merged `agent/data-models` into `main` (merge commit `3a1f2fa`, feature commit `e41047da`). Task #3 complete. Task #4 (auth) now eligible.
 - 2026-12-31T13:58:13Z — Planner merged `agent/auth` into `main` (merge commit `5bd0154`, feature commit `952058d`). Task #4 complete (register/login, Argon2, JWT). Task #5 (wallet) now eligible. Note: implementation completed by Planner under the existing worker claim after the worker subagent hit a platform usage limit; added PyJWT + email-validator.
 - 2026-12-31T14:17:43Z — Planner merged `agent/wallet` into `main` (merge commit `0762b6d`, feature commit `93a2ba6`). Task #5 complete (authenticated GET /wallet with auto-provisioning; shared get_current_user dependency). Tasks #6 deposits, #7 withdrawals, #8 savings, #9 transactions now eligible for parallel execution.
+- 2026-12-31T14:50:15Z — Planner merged the parallel batch #6–#9 into `main`: deposits `d02450b` (feat `f25bea6`), withdrawals `fe451f3` (feat `d5813e4`), savings `d8f3682` (feat `1b16637`), transactions `5471b3b` (feat `e9b4d70`). Resolved `main.py` router conflicts by registering all six routers. Combined suite on main: 43 passed. Task #10 (api-docs) now eligible.
 
 ## Blockers and Proposed Decisions
 

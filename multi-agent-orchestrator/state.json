@@ -3,7 +3,7 @@
     "repository_id": "local-git:/home/student/Payita#/home/student/Payita/.git",
     "protocol": "orchestrator/v1",
     "schema": 4,
-    "generation": 13,
+    "generation": 18,
     "enrollment": "NATIVE",
     "provenance": "Human operator initialized multi-agent-orchestrator coordination for Payita project",
     "enrolled_utc": "2026-12-31T11:51:03Z"
@@ -44,6 +44,30 @@
       "role": "backend",
       "state": "ACTIVE",
       "generation": 8
+    },
+    "Worker-D-20261231-d0bc89d0": {
+      "id": "Worker-D-20261231-d0bc89d0",
+      "role": "backend",
+      "state": "ACTIVE",
+      "generation": 17
+    },
+    "Worker-E-20261231-ea63cf12": {
+      "id": "Worker-E-20261231-ea63cf12",
+      "role": "backend",
+      "state": "ACTIVE",
+      "generation": 15
+    },
+    "Worker-F-20261231-d27c34cf": {
+      "id": "Worker-F-20261231-d27c34cf",
+      "role": "backend",
+      "state": "ACTIVE",
+      "generation": 16
+    },
+    "Worker-G-20261231-9333abe6": {
+      "id": "Worker-G-20261231-9333abe6",
+      "role": "backend",
+      "state": "ACTIVE",
+      "generation": 14
     }
   },
   "claims": {},
@@ -135,6 +159,41 @@
       "operation": "planner-merge",
       "generation": 13,
       "utc": "2026-12-31T14:17:43Z"
+    },
+    {
+      "id": "14-register-session",
+      "actor": "Worker-G-20261231-9333abe6",
+      "operation": "register-session",
+      "generation": 14,
+      "utc": "2026-12-31T14:27:06Z"
+    },
+    {
+      "id": "15-register-session",
+      "actor": "Worker-E-20261231-ea63cf12",
+      "operation": "register-session",
+      "generation": 15,
+      "utc": "2026-12-31T14:27:14Z"
+    },
+    {
+      "id": "16-register-session",
+      "actor": "Worker-F-20261231-d27c34cf",
+      "operation": "register-session",
+      "generation": 16,
+      "utc": "2026-12-31T14:27:22Z"
+    },
+    {
+      "id": "17-register-session",
+      "actor": "Worker-D-20261231-d0bc89d0",
+      "operation": "register-session",
+      "generation": 17,
+      "utc": "2026-12-31T14:27:31Z"
+    },
+    {
+      "id": "18-planner-merge",
+      "actor": "Planner-20261231-6bf41fba",
+      "operation": "planner-merge",
+      "generation": 18,
+      "utc": "2026-12-31T14:50:15Z"
     }
   ]
 }

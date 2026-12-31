@@ -8,19 +8,8 @@
 
 ## Feature Backlog
 
-| # | Feature | Scope | Status | Claimed By | Depends On | Acceptance Criteria | Validation |
-|---|---|---|---|---|---|---|---|
-| 1 | project-scaffold | requirements.txt, .env.example, .gitignore, payita/app/__init__.py, payita/app/main.py | Done (merged to main) | Worker-A-20261231-2d041aff | - | FastAPI app initializes; health endpoint returns 200; dependencies install cleanly | `pip install -r requirements.txt && python -c "from app.main import app; print(app)"` |
-| 2 | database-config | payita/app/database/, payita/app/core/config.py, alembic.ini, alembic/ | Done (merged to main) | Worker-B-20261231-f0c91015 | 1 | SQLAlchemy engine/session configured; Alembic migrations initialize; DATABASE_URL loads from env via pydantic-settings | `alembic upgrade head && pytest tests/test_database_config.py` |
-| 3 | data-models | payita/app/models/ (User, Wallet, Transaction, Savings), payita/app/schemas/ | Done (merged to main) | Worker-C-20261231-f8c3e2b3 | 2 | SQLAlchemy models defined; Pydantic request/response schemas; Alembic autogenerate produces migrations | `alembic revision --autogenerate && pytest tests/test_models.py` |
-| 4 | auth | payita/app/api/routes/auth.py, payita/app/services/auth_service.py, payita/app/core/security.py | Done (merged to main) | Worker-A-20261231-6fe616f8 | 3 | User registration/login with Argon2 password hashing and JWT tokens; protected routes require valid token | `pytest tests/test_auth.py` |
-| 5 | wallet | payita/app/api/routes/wallet.py, payita/app/services/wallet_service.py | Done (merged to main) | Worker-B-20261231-42b33ebf | 3, 4 | View wallet balance and details; balance stored as integer minor units (mock) | `pytest tests/test_wallet.py` |
-| 6 | deposits | payita/app/api/routes/deposits.py, payita/app/services/deposit_service.py | Unclaimed | - | 5 | Record and process deposits; mock balance crediting; payment provider sandbox integration point | `pytest tests/test_deposits.py` |
-| 7 | withdrawals | payita/app/api/routes/withdrawals.py, payita/app/services/withdrawal_service.py | Unclaimed | - | 5 | Request and track withdrawals; sufficient-balance check; mock balance deduction | `pytest tests/test_withdrawals.py` |
-| 8 | savings | payita/app/api/routes/savings.py, payita/app/services/savings_service.py | Unclaimed | - | 5 | Create and manage savings accounts/goals; track savings activity | `pytest tests/test_savings.py` |
-| 9 | transactions | payita/app/api/routes/transactions.py, payita/app/services/transaction_service.py | Unclaimed | - | 3, 5 | View wallet and savings activity; auditable transaction records | `pytest tests/test_transactions.py` |
-| 10 | api-docs | payita/app/main.py (docs config), tests/test_api_docs.py | Unclaimed | - | 4, 5, 6, 7, 8, 9 | FastAPI interactive docs at /docs; OpenAPI schema at /openapi.json; all endpoints documented | `curl /docs && curl /openapi.json && pytest tests/test_api_docs.py` |
-| 11 | deployment-config | Dockerfile, render.yaml, vercel.json, payita/frontend/ (HTML/CSS/JS placeholder) | Unclaimed | - | 10 | Docker image builds; Render backend config valid; Vercel frontend config valid | `docker build -t payita:dev . && test -f render.yaml && test -f vercel.json` |
+The full 8-column task backlog lives in [`backlog.md`](backlog.md) (kept separate for the orchestrator's strict table parser). Workers: read `backlog.md` to find the next eligible `Unclaimed` task.
+
 | Worker-A-20261231-2d041aff | backend | COMPLETE | 2026-12-31T12:59:56Z | project-scaffold | agent/project-scaffold @ /home/student/Payita/.agent-worktrees/project-scaffold | scaffold-1 |
 
 ## Orchestrator Merge Standup
@@ -78,6 +67,20 @@
 - Validation: `pytest tests/test_wallet.py` → 4 passed; full suite 16 passed
 - Task #5 status: Done → unblocks Tasks #6 (deposits), #7 (withdrawals), #8 (savings), #9 (transactions)
 
+## Orchestrator Merge Standup — Parallel Batch (#6–#9)
+
+Four workers ran in parallel on disjoint route/service scopes; each branch was based on main @ Task #5. `main.py` router-registration conflicts were resolved by keeping all routers. Combined suite on merged main: **43 passed**.
+
+- #6 deposits — Worker-D-20261231-d0bc89d0 — feature `f25bea6` → merge `d02450b` — 6 tests
+- #7 withdrawals — Worker-E-20261231-ea63cf12 — feature `d5813e4` → merge `fe451f3` — 5 tests
+- #8 savings — Worker-F-20261231-d27c34cf — feature `1b16637` → merge `d8f3682` — 10 tests
+- #9 transactions — Worker-G-20261231-9333abe6 — feature `e9b4d70` → merge `5471b3b` — 6 tests
+- Merged by: Planner-20261231-6bf41fba
+- UTC: 2026-12-31T14:50:15Z
+- CI: pending (GitHub Actions not configured in this environment)
+- Validation: per-task suites passed in worktrees; combined `pytest tests/ -q` on main → 43 passed
+- Tasks #6–#9 status: Done → unblocks Task #10 (api-docs)
+
 ## Atomic Claims
 
 | Token | Agent/session ID | Feature | Scope | Claimed UTC |
@@ -86,3 +89,7 @@
 | Worker-C-20261231-f8c3e2b3 | backend | COMPLETE | 2026-12-31T13:34:29Z | data-models | agent/data-models @ /home/student/Payita/.agent-worktrees/data-models | data-models-1 |
 | Worker-A-20261231-6fe616f8 | backend | COMPLETE | 2026-12-31T13:55:47Z | auth | agent/auth @ /home/student/Payita/.agent-worktrees/auth | auth-1 |
 | Worker-B-20261231-42b33ebf | backend | COMPLETE | 2026-12-31T14:12:18Z | wallet | agent/wallet @ /home/student/Payita/.agent-worktrees/wallet | wallet-1 |
+| Worker-G-20261231-9333abe6 | backend | COMPLETE | 2026-12-31T14:35:04Z | transactions | agent/transactions @ /home/student/Payita/.agent-worktrees/transactions | transactions-1 |
+| Worker-E-20261231-ea63cf12 | backend | COMPLETE | 2026-12-31T14:32:43Z | withdrawals | agent/withdrawals @ /home/student/Payita/.agent-worktrees/withdrawals | withdrawals-1 |
+| Worker-F-20261231-d27c34cf | backend | COMPLETE | 2026-12-31T14:35:18Z | savings | agent/savings @ /home/student/Payita/.agent-worktrees/savings | savings-1 |
+| Worker-D-20261231-d0bc89d0 | backend | COMPLETE | 2026-12-31T14:32:43Z | deposits | agent/deposits @ /home/student/Payita/.agent-worktrees/deposits | deposits-1 |
