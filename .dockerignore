@@ -1,0 +1,13 @@
+.git
+.agent-worktrees
+.agent-coordination-lock
+**/__pycache__
+**/*.pyc
+.venv
+venv
+.env
+*.db
+.pytest_cache
+.mypy_cache
+multi-agent-orchestrator
+tests

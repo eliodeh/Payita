@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/", "destination": "/payita/frontend/index.html" },
+    { "source": "/css/(.*)", "destination": "/payita/frontend/static/css/$1" },
+    { "source": "/js/(.*)", "destination": "/payita/frontend/static/js/$1" },
+    { "source": "/(.*)", "destination": "/payita/frontend/$1" }
+  ]
+}
