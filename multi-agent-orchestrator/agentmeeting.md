@@ -93,6 +93,19 @@ Four workers ran in parallel on disjoint route/service scopes; each branch was b
 - Added OpenAPI tag groups/metadata and docs contract tests for all 12 business paths.
 - Task #10 status: Done → unblocks Task #11 (deployment-config)
 
+## Orchestrator Merge Standup — Task #11 (deployment-config) — FINAL
+
+- PR: `agent/deployment-config` → `main` (merged locally, pushed to origin)
+- Merge commit SHA: `79eefce`
+- Feature branch: `agent/deployment-config` (commit `2a3f740`)
+- Claimed/implemented by: Worker-I-20261231-63ba7efe (token `deploy-1`)
+- Merged by: Planner-20261231-6bf41fba
+- UTC: 2026-12-31T15:49:06Z
+- Validation: `pytest tests/test_deployment_config.py` → 12 passed; combined suite on main → **63 passed**
+- Delivered: Dockerfile + executable entrypoint (startup `create_all` + uvicorn `$PORT`), .dockerignore, render.yaml (Docker web service + managed Postgres), vercel.json + static frontend placeholder, Postgres URL-scheme normalization, PyYAML pin.
+- Note: Docker daemon unavailable in this host, so the image was not built here; the entrypoint was dry-run successfully and Render builds the image on deploy.
+- **All 11 backlog tasks are Done and merged to `main`.**
+
 ## Atomic Claims
 
 | Token | Agent/session ID | Feature | Scope | Claimed UTC |
@@ -106,3 +119,4 @@ Four workers ran in parallel on disjoint route/service scopes; each branch was b
 | Worker-F-20261231-d27c34cf | backend | COMPLETE | 2026-12-31T14:35:18Z | savings | agent/savings @ /home/student/Payita/.agent-worktrees/savings | savings-1 |
 | Worker-D-20261231-d0bc89d0 | backend | COMPLETE | 2026-12-31T14:32:43Z | deposits | agent/deposits @ /home/student/Payita/.agent-worktrees/deposits | deposits-1 |
 | Worker-H-20261231-faa2069c | backend | COMPLETE | 2026-12-31T15:20:23Z | api-docs | agent/api-docs @ /home/student/Payita/.agent-worktrees/api-docs | api-docs-1 |
+| Worker-I-20261231-63ba7efe | devops | COMPLETE | 2026-12-31T15:44:36Z | deployment-config | agent/deployment-config @ /home/student/Payita/.agent-worktrees/deployment-config | deploy-1 |
